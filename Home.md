@@ -1,3 +1,33 @@
+Documentation
+======
+
+## Classes
+| Class | Function |
+| ----- | -------- |
+| network | Create a new neural network with a set amount of layers and neurons |
+| neuron | It's used by the code of the network, I can't really find a reason to use it. |
+
+## Example init calls
+### network
+```javascript
+  let network = new marvin.network([10, 4, 4, 2], 1);
+  // This creates a network consisting of 4 layers
+  // Layer 1: (The input layer)         has 10 neurons
+  // Layer 2: (The first hidden layer)  has 4 neurons
+  // Layer 3: (The last hidden layer)   has 4 neurons
+  // Layer 4: (The output layer)        has 2 neurons
+  // The learning rate is 1
+```
+### neuron
+```javascript
+  let neuron = new marvin.neuron(2, 3);
+  // This creates a new neuron, keep in mind that it's not added to a network
+```
+
+## network Methods
+| Method | What it does |
+| ----- | -------- |
+| network.log() | Logs the neural network; Useful for debugging |
 | network.getNeuron(layerNumber, neuronNumber) | Returns the neuron object at neuronNumber in layerNumber |
 | network.getLayer(layerNumber) | Returns an array of neurons from the specified layer |
 | network.forAllLayers(function, [backwardsBoolean]) | Executes a function for every layer. Goes back-to-front if backwardsBoolean is true |
